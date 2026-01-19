@@ -7,6 +7,7 @@ import ImageCard from './components/ImageCard';
 const App = () => {
     const [files, setFiles] = useState([]);
     const [threshold, setThreshold] = useState(0.90);
+    const [representativeSize, setRepresentativeSize] = useState(3);
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(false);
     const [isDragActive, setIsDragActive] = useState(false);
@@ -31,6 +32,7 @@ const App = () => {
         const formData = new FormData();
         files.forEach(file => formData.append('files', file));
         formData.append('threshold', threshold);
+        formData.append('representative_size', representativeSize);
 
         try {
             const response = await axios.post('/deduplicate', formData);
@@ -113,6 +115,24 @@ const App = () => {
                                     onChange={(e) => setThreshold(parseFloat(e.target.value))}
                                 />
                                 <span className="font-mono text-blue-400">{threshold.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center space-x-4">
+                        <ImageIcon size={20} className="text-emerald-400" />
+                        <div className="text-left">
+                            <label className="block text-xs text-slate-400 uppercase tracking-wider font-bold">Best Examples</label>
+                            <div className="flex items-center space-x-3">
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max="20"
+                                    value={representativeSize}
+                                    onChange={(e) => setRepresentativeSize(parseInt(e.target.value))}
+                                    className="w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-emerald-400 font-mono"
+                                />
+                                <span className="text-xs text-slate-500 italic">(Default: 3)</span>
                             </div>
                         </div>
                     </div>

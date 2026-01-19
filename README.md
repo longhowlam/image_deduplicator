@@ -1,6 +1,6 @@
 # Image Deduplicator
 
-A modern web application to deduplicate images using **Semantic Hashing (semhash)**. Built with a FastAPI backend and a React frontend.
+A modern web application to deduplicate images using **Semantic Hashing ([semhash](https://github.com/MinishLab/semhash))**. Built with a FastAPI backend and a React frontend.
 
 ## Features
 - **Folder Drag & Drop**: Easy batch processing of images.

@@ -30,7 +30,11 @@ class DeleteRequest(BaseModel):
     filenames: List[str]
 
 @app.post("/deduplicate")
-async def deduplicate(files: List[UploadFile] = File(...), threshold: float = Form(0.90)):
+async def deduplicate(
+    files: List[UploadFile] = File(...), 
+    threshold: float = Form(0.90),
+    representative_size: int = Form(3)
+):
     # Clear upload directory for a clean state each run (optional, but good for this demo)
     # Be careful not to delete during concurrent runs if scaled
     # shutil.rmtree(UPLOAD_DIR)
@@ -54,7 +58,7 @@ async def deduplicate(files: List[UploadFile] = File(...), threshold: float = Fo
     if not saved_paths:
         raise HTTPException(status_code=400, detail="No valid images uploaded")
 
-    results = deduplicate_images(saved_paths, threshold=threshold)
+    results = deduplicate_images(saved_paths, threshold=threshold, rep_size=representative_size)
     print(results)
     # Adjust paths in results to be URLs
     def to_url(res_list):

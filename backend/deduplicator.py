@@ -7,7 +7,7 @@ from typing import List, Dict, Any
 # Load the vision model once at module level
 model = SentenceTransformer('clip-ViT-B-32')
 
-def deduplicate_images(image_paths: List[str], threshold: float = 0.90) -> Dict[str, Any]:
+def deduplicate_images(image_paths: List[str], threshold: float = 0.90, rep_size: int = 3) -> Dict[str, Any]:
     records = []
     
     for file_path in image_paths:
@@ -36,8 +36,8 @@ def deduplicate_images(image_paths: List[str], threshold: float = 0.90) -> Dict[
     selected_records = dedup_results.selected
     removed_records = dedup_results.filtered
     
-    # Find representative images (default to 3 or fewer)
-    rep_size = min(3, len(selected_records))
+    # Find representative images
+    rep_size = min(max(1, rep_size), len(selected_records))
     representatives = semhash_obj.self_find_representative(selection_size=rep_size).selected
 
     print(f"number of deduplicated: {len(selected_records)}  photos out of {len(records)}.")
